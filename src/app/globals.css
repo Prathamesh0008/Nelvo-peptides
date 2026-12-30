@@ -114,3 +114,135 @@
   .hero-buttons { flex-direction: column; }
   .hero-stats small { font-size: 12px; }
 }
+
+/* =========================================
+   TRANSPARENT HOMEPAGE NAVBAR
+========================================= */
+
+body {
+  --navbar-height: 68px;
+}
+
+/* Remove navbar background before scroll */
+
+body:has(.home-page) .site-header:not(.is-scrolled) {
+  background: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+body:has(.home-page)
+.site-header:not(.is-scrolled)::before {
+  opacity: 0 !important;
+}
+
+/* Keep navbar sticky */
+
+body .site-header {
+  position: sticky !important;
+  top: 0;
+}
+
+/* Extend hero background behind navbar */
+
+.home-page > .hero-section {
+  margin-top: calc(-1 * var(--navbar-height));
+  padding-top: var(--navbar-height);
+}
+
+/* Navbar background after scrolling */
+
+body .site-header.is-scrolled {
+  background: linear-gradient(
+    110deg,
+    rgba(10, 32, 80, 0.96),
+    rgba(31, 94, 234, 0.94)
+  ) !important;
+
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Laptop responsive */
+
+@media (max-width: 1280px) {
+  body {
+    --navbar-height: 64px;
+  }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 620px) {
+  body {
+    --navbar-height: 60px;
+  }
+}
+/* Navbar background after scroll */
+
+body .site-header.is-scrolled {
+  background: #040914 !important;
+  background-image: none !important;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+body .site-header.is-scrolled::before {
+  background: #040914 !important;
+}/* =========================================
+   NAVBAR SCROLL GLITCH FIX
+========================================= */
+
+body .site-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 90 !important;
+
+  background: transparent !important;
+  background-image: none !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  border-bottom: 1px solid transparent !important;
+  box-shadow: none !important;
+
+  transition: background-color 0.3s ease !important;
+}
+
+/* Disable conflicting gradient layer */
+
+body .site-header::before {
+  display: none !important;
+}
+
+/* Smooth dark background after scroll */
+
+body .site-header.is-scrolled {
+  background-color: #040914 !important;
+  background-image: none !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Preserve background on inner pages */
+
+body .site-header.inner-page {
+  background-color: #040914 !important;
+}
